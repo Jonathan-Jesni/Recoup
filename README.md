@@ -203,11 +203,12 @@ retry same after cooldown, recovery nudge, offer EMI, escalate to human
 - Max **2** recovery attempts per checkout
 - **30-minute** cooldown between attempts
 - No action on amounts under **Rs 50**
+- No EMI offer under **Rs 3,000**
 - Unresolved after 2 attempts -> escalate and stop
 
-One rule lives *only* in the prompt: EMI should not be offered below Rs 3,000.
-Nothing in code enforces it. Across the benchmark and the full batch the model
-respected it every time. We report that as an observation, not a guarantee.
+The EMI rule began as a prompt instruction only. Across the benchmark and the full
+batch the model respected it every time, but that was an observation, not a
+guarantee, so the gate now enforces it too. No published number changes.
 
 ## An assumption that flatters us, stated plainly
 
@@ -227,7 +228,7 @@ python -m recoup.cli run --policy agent            # offline, uses committed cac
 python -m recoup.cli run --policy baseline
 python -m recoup.cli compare agent-final baseline-final
 python -m recoup.cli counterfactual agent-final baseline-final
-pytest tests/                                       # 24 tests
+pytest tests/                                       # 26 tests
 ```
 
 With keys (`.env` from `.env.example`):

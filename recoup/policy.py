@@ -29,7 +29,7 @@ def load_action_ids(path: Path = _ACTIONS) -> set[str]:
 @dataclass(frozen=True)
 class GateResult:
     allowed: bool
-    reason: str  # "ok" | below_minimum | escalate_and_stop | cooldown_active | invalid_action
+    reason: str  # "ok" | below_minimum | emi_below_minimum | escalate_and_stop | cooldown_active | invalid_action
 
 
 def evaluate(
@@ -43,7 +43,7 @@ def evaluate(
     valid_actions: set[str] | None = None,
 ) -> GateResult:
     """Order matters and is deliberate:
-    invalid action first (never trust the LLM), then the money floor,
+    invalid action first (never trust the LLM), then the money floors,
     then attempt exhaustion, then cooldown."""
     p = policy or load_policy()
     actions = valid_actions or load_action_ids()
@@ -52,6 +52,8 @@ def evaluate(
         return GateResult(False, "invalid_action")
     if amount_paise < p["min_amount_paise"]:
         return GateResult(False, "below_minimum")
+    if action_id == "offer_emi" and amount_paise < p["emi_min_amount_paise"]:
+        return GateResult(False, "emi_below_minimum")
     # escalate_human is terminal bookkeeping, not a recovery attempt — it is
     # allowed even at the attempt cap (it IS the stop).
     if action_id == "escalate_human":

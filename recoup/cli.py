@@ -110,7 +110,7 @@ def run(
             ledger.log(cid, "policy_gate", "allowed" if gate.allowed else "denied",
                        {"reason": gate.reason, "attempts_so_far": attempts})
             if not gate.allowed:
-                if gate.reason in ("below_minimum", "escalate_and_stop"):
+                if gate.reason in ("below_minimum", "emi_below_minimum", "escalate_and_stop"):
                     exc(gate.reason, cid)
                 break
             if diag.action_id == "escalate_human":

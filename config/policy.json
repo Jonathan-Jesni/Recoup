@@ -3,5 +3,6 @@
   "max_attempts_per_checkout": 2,
   "cooldown_minutes": 30,
   "min_amount_paise": 5000,
+  "emi_min_amount_paise": 300000,
   "on_exhausted_attempts": "escalate_and_stop"
 }
